@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paneles Solares - Tecnología Limpia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #4b5563;
+            font-size: 1.2em;
+        }
+
+        .proceso {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .proceso h2 {
+            color: #1e40af;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pasos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .paso {
+            text-align: center;
+        }
+
+        .paso-icono {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+        }
+
+        .paso-1 .paso-icono { background: #fef3c7; }
+        .paso-2 .paso-icono { background: #dbeafe; }
+        .paso-3 .paso-icono { background: #e9d5ff; }
+        .paso-4 .paso-icono { background: #d1fae5; }
+
+        .paso-contenido {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .paso-contenido h3 {
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .paso-contenido p {
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+
+        .flecha {
+            font-size: 2em;
+            color: #3b82f6;
+            text-align: center;
+        }
+
+        .nota {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 8px;
+        }
+
+        .nota p {
+            color: #374151;
+            font-size: 0.95em;
+        }
+
+        .ventajas-desventajas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .seccion {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .seccion h2 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ventajas h2 { color: #15803d; }
+        .desventajas h2 { color: #dc2626; }
+
+        .lista {
+            list-style: none;
+        }
+
+        .lista li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .lista li span:first-child {
+            font-weight: bold;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .ventajas .lista li span:first-child { color: #16a34a; }
+        .desventajas .lista li span:first-child { color: #dc2626; }
+
+        .lista li span:last-child {
+            color: #374151;
+            font-size: 0.95em;
+        }
+
+        .datos {
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .datos h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .datos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .dato-item {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .dato-item .numero {
+            font-size: 1.8em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .dato-item .descripcion {
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .pasos { grid-template-columns: 1fr; }
+            .flecha { transform: rotate(90deg); margin: 10px 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado -->
+        <div class="header">
+            <h1>⚡ PANELES SOLARES FOTOVOLTAICOS</h1>
+            <p>Tecnología Limpia para Generación de Energía</p>
+        </div>
+
+        <!-- Proceso de Funcionamiento -->
+        <div class="proceso">
+            <h2>⚡ Proceso de Funcionamiento</h2>
+            
+            <div class="pasos">
+                <!-- Paso 1 -->
+                <div class="paso paso-1">
+                    <div class="paso-icono">☀️</div>
+                    <div class="paso-contenido">
+                        <h3>1. Captación Solar</h3>
+                        <p>Los paneles captan la radiación solar mediante celdas fotovoltaicas</p>
+                    </div>
+                </div>
+
+                <div class="flecha">→</div>
+
+                <!-- Paso 2 -->
+                <div class="paso paso-2">
+                    <div class="paso-icono">⚡</div>
+                    <div class="paso-contenido">
+                        <h3>2. Conversión</h3>
+                        <p>Las celdas transforman la luz solar en corriente continua (DC)</p>
+                    </div>
+                </div>
+
+                <div class="flecha">→</div>
+
+                <!-- Paso 3 -->
+                <div class="paso paso-3">
+                    <div class="paso-icono">🔋</div>
+                    <div class="paso-contenido">
+                        <h3>3. Inversión</h3>
+                        <p>El inversor convierte DC a corriente alterna (AC) para uso doméstico</p>
+                    </div>
+                </div>
+
+                <div class="flecha">→</div>
+
+                <!-- Paso 4 -->
+                <div class="paso paso-4">
+                    <div class="paso-icono">🏠</div>
+                    <div class="paso-contenido">
+                        <h3>4. Consumo</h3>
+                        <p>La energía alimenta electrodomésticos y sistemas del hogar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nota">
+                <p><strong>Nota:</strong> El exceso de energía puede almacenarse en baterías para uso nocturno o enviarse a la red eléctrica.</p>
+            </div>
+        </div>
+
+        <!-- Ventajas y Desventajas -->
+        <div class="ventajas-desventajas">
+            <!-- Ventajas -->
+            <div class="seccion ventajas">
+                <h2>📈 Ventajas</h2>
+                <ul class="lista">
+                    <li>
+                        <span>✓</span>
+                        <span><strong>Energía renovable:</strong> Fuente inagotable y gratuita (el sol)</span>
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        <span><strong>Cero emisiones:</strong> No genera gases de efecto invernadero durante operación</span>
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        <span><strong>Ahorro económico:</strong> Reduce la factura eléctrica hasta 95%</span>
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        <span><strong>Bajo mantenimiento:</strong> Requieren limpieza ocasional, duran 25-30 años</span>
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        <span><strong>Escalable:</strong> Desde pequeños sistemas caseros hasta granjas solares</span>
+                    </li>
+                    <li>
+                        <span>✓</span>
+                        <span><strong>Silenciosos:</strong> No generan ruido ni contaminación acústica</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Desventajas -->
+            <div class="seccion desventajas">
+                <h2>📉 Desventajas</h2>
+                <ul class="lista">
+                    <li>
+                        <span>✗</span>
+                        <span><strong>Inversión inicial alta:</strong> Costo de compra e instalación puede ser elevado</span>
+                    </li>
+                    <li>
+                        <span>✗</span>
+                        <span><strong>Dependencia climática:</strong> Menor eficiencia en días nublados o lluviosos</span>
+                    </li>
+                    <li>
+                        <span>✗</span>
+                        <span><strong>No funciona de noche:</strong> Requiere baterías o conexión a red eléctrica</span>
+                    </li>
+                    <li>
+                        <span>✗</span>
+                        <span><strong>Espacio requerido:</strong> Necesita área amplia en techo o terreno sin sombra</span>
+                    </li>
+                    <li>
+                        <span>✗</span>
+                        <span><strong>Impacto en fabricación:</strong> Producción de paneles consume energía y recursos</span>
+                    </li>
+                    <li>
+                        <span>✗</span>
+                        <span><strong>Reciclaje complejo:</strong> Disposición final de paneles viejos aún es un desafío</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Datos Importantes -->
+        <div class="datos">
+            <h3>📊 Datos Importantes</h3>
+            <div class="datos-grid">
+                <div class="dato-item">
+                    <span class="numero">25-30 años</span>
+                    <span class="descripcion">Vida útil promedio</span>
+                </div>
+                <div class="dato-item">
+                    <span class="numero">15-20%</span>
+                    <span class="descripcion">Eficiencia de conversión</span>
+                </div>
+                <div class="dato-item">
+                    <span class="numero">5-7 años</span>
+                    <span class="descripcion">Retorno de inversión</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
